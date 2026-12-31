@@ -1,0 +1,191 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[The last date for annuity purchase]{The last possible purchase date and the exploding boundary in an annuity stopping problem}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Annuity purchase, optimal stopping, mortality beliefs, free boundary, sign change, geometric Brownian motion}
+\begin{document}
+\begin{abstract}
+A positive acquisition fee and a change in the sign of the marginal reward create a difficulty in the timing of annuitization. We characterize the dates on which immediate purchase is optimal for some fund value by a deterministic tail integral. At such dates purchase is optimal on an upper half-line. Its finite endpoint is locally Lipschitz, and when the marginal reward changes strictly from negative to positive the endpoint has a simple pole at the last possible date. The location and residue of this pole are independent of volatility. The proof compares expected stopping times under two equivalent measures and quantifies the effect of early stopping on rare events.
+\end{abstract}
+\maketitle
+
+\section{A criterion for immediate purchase}
+
+De Angelis and Stabile \cite[Section 6]{DS} consider a sign change that leaves the number of finite endpoints of the purchase interval undetermined. The issue concerns an individual paying a fixed fee $K>0$ to convert an investment into a life annuity. A positive reward for delaying purchase at late dates can affect the decision even while the instantaneous marginal reward is negative. We use the integral representation of the delay value in \cite[(3.4)]{DS}.
+
+Fix $T>0$, $m\in\R$, $\sigma>0$ and a Brownian motion $W$ with its usual filtration under $\Pp$. Write $H_t=T-t$ and
+\[
+ X_s^x=x\exp\big((m-\sigma^2/2)s+\sigma W_s\big),\qquad
+ R_t(s)=\exp\left(-\int_0^s r(t+u)\dd u\right).
+\]
+For $r,g,\ell\in C^1[0,T]$ with $\ell>0$, define
+\begin{equation}\label{value}
+ v(t,x)=\sup_{\tau\le H_t}\E\int_0^\tau R_t(s)
+               \big(g(t+s)X_s^x+K\ell(t+s)\big)\dd s,\qquad x>0,
+\end{equation}
+where the supremum runs over nonnegative stopping times. Set $\SSM_t=\{x>0:v(t,x)=0\}$. Assume there is $0<t_0<T$ with
+\begin{equation}\label{sign}
+ g(t)<0\quad(t<t_0),\qquad g(t_0)=0,\qquad g(t)>0\quad(t>t_0).
+\end{equation}
+This includes the strictly increasing case and allows oscillation within either sign interval.
+
+In the annuity model, $m=\theta-\alpha$, $r(t)=\rho+\mu^S(\eta+t)$, $\beta(t)=\alpha+\mu^S(\eta+t)$ and
+\[
+ f=a^S/a^O,\qquad g=f'+\beta(1-f)+(\theta-\rho)f,\qquad
+ \ell=rf-f'.
+\]
+Here $\eta$ is initial age, $\mu^S,\mu^O$ are subjective and pricing mortality forces and, with $\rho_S=\rho,\ \rho_O=\hat\rho$ positive,
+\[
+ a^i(t)=\int_0^\infty \exp\left(-\rho_i s-\int_0^s\mu^i(\eta+t+u)\dd u\right)\dd s.
+\]
+Rewriting the integral with lower limit $t$ gives $(a^i)'=(\rho_i+\mu^i(\eta+\cdot))a^i-1$. Thus $C^1$ mortality forces give $C^2$ annuity values, yielding the regularity in \eqref{value}.
+
+Define the weight, the tail integral and the discounted cash term by
+\begin{equation}\label{weights}
+ w(t)=\exp\int_0^t(m-r(u))\dd u,\qquad
+ F(t)=\int_t^T w(u)g(u)\dd u,\qquad
+ B_t(s)=K\int_0^s R_t(u)\ell(t+u)\dd u.
+\end{equation}
+\begin{theorem}\label{thm}
+For $t<T$, the section $\SSM_t$ is empty if $F(t)\ge0$ and equals $[b(t),\infty)$ with $0<b(t)<\infty$ if $F(t)<0$. At $T$ all fund values stop.
+If $F(0)\ge0$ there is no purchase before maturity. If $F(0)<0$, there is a unique $t_*\in(0,t_0)$ such that $F(t_*)=0$, and the nonempty sections before maturity occur exactly on $[0,t_*)$. On this interval $b$ is locally Lipschitz, proportional to $K$ and bounded below by $-K\ell(t)/g(t)$. Moreover
+\begin{equation}\label{pole}
+ \lim_{t\uparrow t_*}(t_*-t)b(t)=\frac{B_{t_*}(H_{t_*})}{-g(t_*)}.
+\end{equation}
+\end{theorem}
+
+\section{Two expectations and a uniform bound}
+
+Let $Z_s=\exp(\sigma W_s-\sigma^2s/2)$ and set $\dd\mathbb Q=Z_T\dd\Pp$. With
+\[
+ A_t(s)=\int_0^s\frac{w(t+u)}{w(t)}g(t+u)\dd u,
+\]
+Fubini's theorem and $\E[Z_T\mid\mathcal F_s]=Z_s$ give
+\begin{equation}\label{affine}
+ v(t,x)=\sup_{\tau\le H_t}\big\{\E B_t(\tau)+x\E_{\mathbb Q} A_t(\tau)\big\}.
+\end{equation}
+Indeed the indicator $\ind_{\{\tau>s\}}$ is $\mathcal F_s$-measurable, and the absolute first moments in \eqref{value} are integrable uniformly in $\tau$ for fixed $x$.
+
+\begin{lemma}\label{clock}
+For a constant $C=C(\sigma,T)$ every stopping time $U\le T$ satisfies $\E U\le C\E_{\mathbb Q}U$. More precisely, for $\kappa_L=\inf\{s\le T:\log Z_s\le-L\}$, $U\le h\le T$ and $L>\sigma^2h/2$,
+\begin{equation}\label{hit}
+ \Pp(\kappa_L\le U)\le\frac{\sigma^2\E(U\wedge\kappa_L)}{(L-\sigma^2h/2)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a hit by $U$ we have $\sigma W_{\kappa_L}\le-L+\sigma^2h/2$. The Brownian isometry at $U\wedge\kappa_L$ proves \eqref{hit}. Now fix $h=T$ and one $L>\sigma^2T/2$. We have
+\[
+ \E_{\mathbb Q}U=\E\int_0^U Z_s\dd s\ge e^{-L}\E(U\wedge\kappa_L),
+ \qquad \E U\le\E(U\wedge\kappa_L)+T\Pp(\kappa_L\le U).
+\]
+Combining the estimates gives the first assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}, description of the sections]
+For $t<T$, $A_t(H_t)=F(t)/w(t)$. If $F(t)\ge0$, waiting until $T$ gives strictly positive reward since $B_t(H_t)>0$. If $F(t)<0$ then $t<t_0$. The function $-A_t$ first increases from zero and then decreases to a strictly positive value. Hence
+\begin{equation}\label{positive}
+ a(t):=\min_{0\le s\le H_t}\frac{-A_t(s)}s>0,
+\end{equation}
+where the quotient at zero is $-g(t)$. Since $0\le B_t(s)\le C_B s$ for a constant $C_B$, Lemma~\ref{clock} gives
+\begin{equation}\label{ratio}
+ b(t):=\sup_{\substack{\tau\le H_t\\\Pp(\tau>0)>0}}
+       \frac{\E B_t(\tau)}{\E_{\mathbb Q}[-A_t(\tau)]}
+ \le\frac{C_B C}{a(t)}.
+\end{equation}
+By \eqref{affine}, $v(t,x)=0$ exactly when $x\ge b(t)$, since $\tau=0$ is available. Taking positive deterministic times decreasing to zero proves the lower bound. Linearity in $K$ follows from \eqref{ratio}. Finally $F'=-wg$ and $F(t)>0$ on $[t_0,T)$, giving the assertions on dates. At $T$ only $\tau=0$ is available.
+\end{proof}
+\section{Regularity and the leading constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm}, local Lipschitz continuity]
+Fix a compact interval $I\subset[0,t_*)$. By continuity on the compact set $t\in I$, $0\le s\le H_t$ in \eqref{positive}, we have $a(t)\ge a_0>0$ there. For $t<t'$ in $I$ and $\tau\le H_t$, let $\tau'=\tau\wedge H_{t'}$ and $d=t'-t$. Then
+\[
+ 0\le\tau-\tau'\le d\tau'/\min_{u\in I}H_u.
+\]
+The integrands defining $A_t$ and $B_t$ are bounded and uniformly Lipschitz in $t$ on the common range of integration. Thus
+\[
+ |A_t(\tau)-A_{t'}(\tau')|+|B_t(\tau)-B_{t'}(\tau')|\le C_I d\tau'.
+\]
+Write $N,V$ for the numerator and denominator in \eqref{ratio} and use primes for $(t',\tau')$. For nonzero $\tau$, put $u=\E_{\mathbb Q}\tau'>0$. Lemma~\ref{clock} yields
+\[
+ |N-N'|+|V-V'|\le (C+1)C_Idu,\qquad
+ V,V'\ge a_0u,\qquad N'\le C_B C u.
+\]
+Consequently $|N/V-N'/V'|\le C'_I d$ uniformly in $\tau$. Every stopping time at $t'$ also occurs as a truncation, by using it unchanged at $t$. Taking suprema proves both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}, limit at the last date]
+Put $D_t=-F(t)/w(t)$ and $M_t=B_t(H_t)$. As $t\uparrow t_*$, $D_t\to0$ and $M_t\to M_*=B_{t_*}(H_{t_*})>0$. The choice $\tau=H_t$ gives $D_t b(t)\ge M_t$. To bound the gain from stopping early, fix $L>0$. Since $g(t_*)<0$, for some $c,\eps_0>0$ and all $t$ sufficiently close to $t_*$ we have $-A_t(s)\ge cs$ on $[0,\eps_0]$. Fix $0<\eps<\min(\eps_0,H_{t_*}/2)$ with $\sigma^2\eps<L$. The minimum of $-A_t$ on $[\eps,H_t]$ occurs at an endpoint and equals $D_t$ once $D_t<c\eps$.
+
+For a stopping time in \eqref{ratio} set $E=\{\tau>\eps\}$, $p=\mathbb Q(E)$ and $q=\E_{\mathbb Q}[\tau\ind_{\{\tau\le\eps\}}]$. Then
+\[
+ \E_{\mathbb Q}[-A_t(\tau)]\ge D_t p+cq,\qquad
+ \E_{\mathbb Q}(\tau\wedge\eps)=q+\eps p.
+\]
+The part of $E$ where $Z_\eps\ge e^{-L}$ has probability at most $e^L p$ under $\Pp$, by measurability at $\eps$. Elsewhere on $E$ we have $\kappa_L\le\tau\wedge\eps$. Using \eqref{hit} at $h=\eps$ followed by Lemma~\ref{clock} gives
+\[
+ \Pp(E)\le e^L p+C_L(q+\eps p),\qquad C_L=4\sigma^2 C/L^2.
+\]
+As $B_t$ increases, $\E B_t(\tau)\le M_t\Pp(E)+C_B\E(\tau\wedge\eps)$. With $J_t=M_tC_L+C_BC$, it follows that
+\[
+ D_t\frac{\E B_t(\tau)}{\E_{\mathbb Q}[-A_t(\tau)]}
+ \le\frac{D_t[(M_te^L+\eps J_t)p+J_t q]}{D_t p+cq}
+ \le\max\{M_te^L+\eps J_t,D_t J_t/c\}.
+\]
+Take the supremum, then let $t\uparrow t_*$, $\eps\downarrow0$ and $L\downarrow0$ in order. This proves $D_tb(t)\to M_*$. Since $D_t/(t_*-t)\to -g(t_*)$, we obtain \eqref{pole}.
+\end{proof}
+
+\begin{remark}
+If $g$ is merely nondecreasing and vanishes at $t_0$, the criterion $F(t)<0$ and the regularity conclusion still hold. Indeed this inequality forces $g(t)<0$, and $-A_t$ can have a flat maximum without changing either argument. When $F(0)<0$, take $t_*=\inf\{t:F(t)\ge0\}$. A strictly positive tail integral $F(t_0)$ ensures $g(t_*)<0$ and hence \eqref{pole}. If $g$ vanishes from its first zero to maturity, $t_*$ is that first zero and $-K\ell(t)/g(t)$ already forces divergence. The simple-pole assertion requires the stated strict inequality at $t_*$.
+\end{remark}
+\begin{thebibliography}{9}
+\bibitem{DS}
+T. De Angelis and G. Stabile, \emph{On the free boundary of an annuity purchase}, Finance Stoch. \textbf{23} (2019), 97--137.
+\href{https://doi.org/10.1007/s00780-018-00379-8}{doi:10.1007/s00780-018-00379-8}.
+\end{thebibliography}
+\end{document}
